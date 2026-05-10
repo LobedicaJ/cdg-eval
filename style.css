@@ -1,0 +1,172 @@
+/* General Body Styles */
+body {
+    background-color: #eef2f0; /* Soft light gray with a tiny hint of green */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* CDG Brand Colors */
+.cdg-header, .cdg-green {
+    color: #2e7d32; /* Deep professional green */
+}
+.cdg-header {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* Card Styles */
+.card-custom {
+    border-radius: 15px;
+    border: none;
+}
+
+/* Smooth Fade-In Animation */
+.fade-up {
+    animation: fadeUpAnim 0.6s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@keyframes fadeUpAnim {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Interactive Star Rating Magic (FIXED!) --- */
+/* We use float-right so the DOM order is reversed perfectly without layout bugs */
+.star-rating {
+    display: inline-block;
+}
+.star-rating input {
+    display: none;
+}
+.star-rating label {
+    float: right; /* This pushes star 5 to the far right, making star 1 the far left */
+    font-size: 2.5rem;
+    color: #d1d5db; 
+    cursor: pointer;
+    transition: color 0.2s ease-in-out, transform 0.2s;
+    padding: 0 4px;
+}
+/* Color the stars gold on hover or when checked */
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #f1c40f; /* Beautiful gold color */
+}
+/* Tiny pop animation when you click or hover */
+.star-rating label:hover,
+.star-rating input:checked + label {
+    transform: scale(1.15);
+}
+
+/* --- Seamless Password Input (ULTIMATE FIX) --- */
+
+/* 1. Force the input box to be CDG green when typing */
+.input-group .form-control:focus {
+    box-shadow: none !important; 
+    border-color: #2e7d32 !important; 
+    outline: none !important;
+}
+
+/* 2. Force the button attached to it to ALSO be CDG green when typing */
+.input-group .form-control:focus + .btn {
+    border-color: #2e7d32 !important; 
+}
+
+/* 3. Stop the button from acting weird if the user clicks it directly */
+.input-group .btn:focus, 
+.input-group .btn:active {
+    box-shadow: none !important;
+    outline: none !important;
+    border-color: #ced4da; /* Keep it normal gray if just clicking the eye */
+}
+
+/* =========================================
+   WELCOME PAGE & ANIMATION STYLES
+   ========================================= */
+
+/* 1. Slowly Moving Gradient Background (Only for Welcome Page) */
+.animated-bg {
+    background: linear-gradient(-45deg, #1b5e20, #2e7d32, #004d40, #388e3c);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.center-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 2. Slide Up and Fade In Animation */
+.fade-in-up {
+    animation: fadeInUp 1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+/* Delays so elements appear one after another */
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.5s; }
+.delay-3 { animation-delay: 0.8s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 3. Smooth Floating Icon */
+.floating-icon {
+    font-size: 4rem;
+    color: #2e7d32; /* CDG Green */
+    animation: float 3s ease-in-out infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* 4. Frosted Glass Card Effect */
+.glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 3.5rem 2rem;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+/* 5. Custom Glowing Button */
+.btn-cdg {
+    background-color: #2e7d32;
+    color: white;
+    padding: 12px 35px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+    border: none;
+    display: inline-block;
+}
+
+.btn-cdg:hover {
+    background-color: #1b5e20;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+}
